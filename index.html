@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор стоимости заказа</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .calculator {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background-color: #45a049;
+        }
+        
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f5e8;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+    </style>
+    <!-- Подключение внешнего JS файла с defer -->
+    <script src="calculator.js" defer></script>
+</head>
+<body>
+    <div class="calculator">
+        <h1>Калькулятор стоимости заказа</h1>
+        
+        <form id="orderForm">
+            <div class="form-group">
+                <label for="quantity">Количество товара:</label>
+                <input type="text" id="quantity" placeholder="Введите количество">
+                <div id="quantityError" class="error">Пожалуйста, введите положительное целое число</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="product">Выберите товар:</label>
+                <select id="product">
+                    <!-- В списке не менее трех товаров с разной ценой -->
+                    <option value="1000">Ноутбук - 1 000 руб.</option>
+                    <option value="500">Смартфон - 500 руб.</option>
+                    <option value="200">Наушники - 200 руб.</option>
+                    <option value="1500">Планшет - 1 500 руб.</option>
+                </select>
+            </div>
+            
+            <button type="button" id="calculateBtn">Рассчитать стоимость</button>
+            
+            <div id="result"></div>
+        </form>
+    </div>
+</body>
+</html>
